@@ -1,3 +1,9 @@
+# Melo Web fork
+
+> **Web edition (v0.1.0 preview):** See [web/README.md](web/README.md) for the browser application, local development, features and known limitations. This fork retains all upstream Android code, credits and licensing. The independent web edition is not an official Melo release.
+
+---
+
 <div align="center">
 
 <picture>
