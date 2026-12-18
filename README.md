@@ -1,6 +1,6 @@
 # Melo Web fork
 
-> **[Open Melo Web](https://razorjetinz.github.io/melo-web/)** · v0.2.0 browser-port foundation. The web edition adopts Melo's original adaptive design system and adds Google/YouTube authorization and a separate Spotify companion. See [web/README.md](web/README.md) for setup, scope and feature parity. Real OAuth credentials are required; this is not an official Melo release. The original Android source, credits and licensing remain intact.
+> **[Open Melo Web](https://razorjetinz.github.io/melo-web/?edition=2.0.2)** · v0.2.0 browser-port foundation. The web edition adopts Melo's original adaptive design system and adds Google/YouTube authorization and a separate Spotify companion. See [web/README.md](web/README.md) for setup, scope and feature parity. App owner registration and public OAuth client IDs in web/config.js are required; this is not an official Melo release. The original Android source, credits and licensing remain intact.
 
 ---
 

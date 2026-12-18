@@ -11,19 +11,23 @@ From the repository root: `python3 -m http.server 8000 --directory web` then ope
 - Local audio import/playback, playlists, pinning, favorites, history, artist/album grouping from editable local metadata, seek, volume, shuffle, repeat, queue, keyboard shortcuts, local sleep timer and user-supplied synchronized LRC lyrics.
 - YouTube video link saving, visible embedded player, public music/video discovery using the official YouTube Data API v3, and read-only Google OAuth account playlists/liked videos.
 - Independent Spotify companion page, `spotify.html`, using public Spotify OAuth PKCE for its own playlists, saved tracks, search and links into Spotify. It never matches or plays Spotify content via YouTube, and its session/data are isolated from the main player's library. Spotify platform permission and API availability must be verified before broader distribution; the companion is not represented as approved or live-account tested.
-- Local app-shell caching and theme/library persistence. Account access tokens are memory-only and logins are not retained after reload. User-entered public provider IDs/configuration are stored in localStorage. No passwords, client secrets or raw session cookies.
+- Local app-shell caching and theme/library persistence. Account access tokens are memory-only and logins are not retained after reload. Deployment-wide public provider IDs are read from web/config.js, while optional developer-only browser test settings are stored locally. No passwords, client secrets or raw session cookies.
 
-## Configure Google
+## One-time deployment configuration (app owner only)
+
+Set the two public client IDs in `web/config.js` and redeploy. Regular listeners never need to register developer applications or enter IDs. A separate `web/developer.html` page is available for local testing, but it is not linked from the listener UI. Never commit secret credentials. A blank client ID means the relevant sign-in has not been enabled.
+
+### Configure Google
 1. In [Google Cloud Console](https://console.cloud.google.com/apis/credentials), create a project and enable YouTube Data API v3.
 2. Configure OAuth consent (add your Google account as a test user if applicable) and create an **OAuth client ID**, Web application type.
-3. Register the exact JavaScript origin displayed in **Settings → Accounts** (production: `https://razorjetinz.github.io`; localhost depends on the port). Do not add the path to the origin.
-4. Paste the *public client ID* into the Accounts screen. Optionally configure a YouTube Data API key restricted to the API and your hosting origin for signed-out search. The key is visible to the browser; don't provide an unrestricted key.
+3. Register the exact JavaScript origin shown in the developer page (production: `https://razorjetinz.github.io`; localhost depends on the port). Do not add the path to the origin.
+4. Set the *public client ID* in `web/config.js` and redeploy; signed-in searches use the access token, not a separate API key.
 5. Click Sign in with Google; authorize the YouTube read-only scope. Open YouTube library. Google's approval, account eligibility, API quotas and privacy/browser restrictions apply; account login and data retrieval must be tested with real credentials.
 
 Google's public YouTube Data API does not provide the full private YouTube Music home/mixes/history/lyrics API. Search returns YouTube videos, not the real YouTube Music catalog. The visible YouTube iframe may reject particular videos and is unloaded if hidden. No raw music stream extraction, download, ad bypass or background YouTube playback.
 
 ## Configure Spotify (separate companion)
-Open Accounts → Spotify companion. Register a Spotify developer application, paste its public Client ID; use the exact redirect URI displayed in the companion (HTTPS production or loopback HTTP development). Spotify sign-in/consent happens at Spotify; if the account supports Google login, continue with Google there. PKCE uses a fresh random verifier and state and rejects mismatched/expired callbacks. Access and refresh tokens are memory-only; disconnect clears the local session. Spotify's current developer access tiers, eligibility, scopes and usage restrictions apply. Personal access requires an eligible Premium owner account and designated users. Do not merge this companion into cross-provider streaming without written permission from Spotify. No Spotify playback, synchronization to YouTube or imported Spotify metadata in Melo's local database.
+Register a Spotify developer application and set its public Client ID in `web/config.js`. Register both production redirect URIs: `https://razorjetinz.github.io/melo-web/spotify.html` and `https://razorjetinz.github.io/melo-web/web/spotify.html`; use the exact file URL for alternative deployments. Then open Accounts → Connect Spotify. Spotify sign-in/consent happens at Spotify; if the account supports Google login, continue with Google there. PKCE uses a fresh random verifier and state and rejects mismatched/expired callbacks. Access and refresh tokens are memory-only; disconnect clears the local session. Spotify's current developer access tiers, eligibility, scopes and usage restrictions apply. Personal access requires an eligible Premium owner account and designated users. Do not merge this companion into cross-provider streaming without written permission from Spotify. No Spotify playback, synchronization to YouTube or imported Spotify metadata in Melo's local database.
 
 ## Feature parity roadmap (not complete)
 | Area | Status |

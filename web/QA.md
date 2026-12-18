@@ -6,3 +6,5 @@
 - Real provider tests: not performed (no registered Google or Spotify client credentials, consent, or eligible test accounts).
 - Native Android features and provider limitations: documented in README.
 - Browser playback is either a local media file or visible official YouTube video embed, not the original native audio stream.
+
+- Account UX change: normal account screens no longer ask listeners for OAuth IDs or API keys; public OAuth registration is an app-owner deployment setting. No live credentials supplied or tested yet.
