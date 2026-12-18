@@ -1,52 +1,30 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#151b20"><meta name="description" content="A local-first music library with YouTube embeds.">
-<title>Melo Web — Music library</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000"><meta name="description" content="Melo's independent browser edition.">
+<title>Melo Web</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="melo-mark.png"><link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
-<div class="shell">
-<aside class="sidebar">
-  <a class="brand" href="#home" aria-label="Melo Web home"><span class="brand-mark">♫</span><span>Melo<span class="brand-web"> web</span></span></a>
-  <div class="nav-group"><p class="nav-label">COLLECTION</p>
-    <button data-view="home" class="nav active"><span>⌂</span> Overview</button>
-    <button data-view="library" class="nav"><span>▤</span> All tracks</button>
-    <button data-view="favorites" class="nav"><span>♡</span> Favourites</button>
-    <button data-view="history" class="nav"><span>◷</span> Recent</button>
-  </div>
-  <div class="nav-group playlists"><div class="playlist-head"><p class="nav-label">PLAYLISTS</p><button id="new-playlist" class="icon" aria-label="New playlist" title="New playlist">+</button></div><div id="playlist-nav"></div></div>
-  <footer><button id="theme" class="nav"><span>◐</span> Switch theme</button><a href="https://github.com/aarush-io/melo" target="_blank" rel="noopener noreferrer">Inspired by Melo · GPL-3.0</a></footer>
-</aside>
-<main>
-  <header><div class="search"><span>⌕</span><input id="search" type="search" placeholder="Search your library" aria-label="Search your library"></div><button id="add-youtube" class="secondary">+ YouTube link</button><button id="import" class="primary">+ Import music</button></header>
-  <section id="hero" class="hero">
-    <div><p class="eyebrow">YOUR MUSIC, ON YOUR TERMS</p><h1>A place for<br>every favourite.</h1><p>Build your own collection. Keep your music close, across browser sessions.</p><button id="hero-import" class="primary">Import audio files</button></div>
-    <div class="record" aria-hidden="true"><div class="record-ring"><div class="record-label">♫</div></div></div>
+<div class="app" id="app">
+  <section class="lane">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Melo home"><picture><img class="wordmark" src="wordmark-dark.png" alt="Melo"></picture><span class="web-label">WEB</span></a>
+      <div id="header-actions" class="header-actions"></div>
+    </header>
+    <main id="page" tabindex="-1" aria-live="polite"></main>
+    <div class="bottom">
+      <div id="mini" class="mini" hidden></div>
+      <nav id="dock" class="dock" aria-label="Main navigation"></nav>
+    </div>
   </section>
-  <div id="pinned-section" hidden><div class="section-heading"><h2>Speed dial</h2></div><div id="pinned" class="pins"></div></div>
-  <div class="section-heading"><div><h2 id="view-heading">Your library</h2><p id="track-count" class="muted">0 tracks</p></div><div class="actions"><button id="play-all" class="secondary">▶ Play all</button><button id="delete-playlist" class="secondary" hidden>Delete playlist</button></div></div>
-  <div id="tracks" class="track-list"></div>
-  <div id="empty" class="empty"><span class="empty-icon">♫</span><h3>No tracks yet</h3><p>Import music from your device or save a YouTube video link.</p><button class="secondary" id="empty-import">Add music</button></div>
-</main>
-<aside class="player-panel">
-  <div class="panel-heading"><h2>Now playing</h2><span class="status-dot" aria-hidden="true"></span></div>
-  <div id="cover" class="cover"><span>♫</span></div>
-  <div class="now-title"><div><h3 id="now-title">Nothing playing</h3><p id="now-source">Choose something from your library</p></div><button id="now-favorite" class="icon" aria-label="Toggle favourite" disabled>♡</button></div>
-  <div id="video-panel" hidden><div id="youtube-frame"></div><a id="youtube-open" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a><p class="muted small">Playback uses the visible YouTube player and its own controls.</p></div>
-  <div id="local-controls">
-    <audio id="audio" preload="metadata"></audio>
-    <div class="timeline"><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Playback position"><div><span id="elapsed">0:00</span><span id="duration">0:00</span></div></div>
-    <div class="transport"><button class="icon" id="shuffle" aria-pressed="false" aria-label="Shuffle">⤨</button><button class="icon" id="previous" aria-label="Previous track">|◀</button><button id="play" class="play" aria-label="Play" disabled>▶</button><button class="icon" id="next" aria-label="Next track">▶|</button><button class="icon" id="repeat" aria-label="Repeat" aria-pressed="false">↻</button></div>
-    <div class="volume"><span>Volume</span><input id="volume" type="range" min="0" max="100" aria-label="Volume" value="75"></div>
-  </div>
-  <div class="section-heading queue-heading"><h2>Up next</h2><button id="clear-queue" class="icon" aria-label="Clear queue">Clear</button></div><div id="queue"></div>
-</aside>
+  <aside id="player" class="player" aria-label="Now playing"><div id="player-head"></div><div id="player-media"></div><div id="player-controls"></div><div id="player-extra"></div></aside>
 </div>
-<input type="file" id="files" accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg,.opus,.aac,.webm" multiple hidden>
-<dialog id="dialog"><form id="dialog-form"><h2 id="dialog-title"></h2><div id="dialog-fields"></div><div class="dialog-actions"><button type="button" id="cancel" class="secondary">Cancel</button><button type="submit" class="primary" id="confirm">Save</button></div></form></dialog>
+<audio id="audio" preload="metadata"></audio>
+<input id="files" type="file" accept="audio/*,.mp3,.m4a,.flac,.ogg,.opus,.wav,.aac,.webm" multiple hidden>
+<input id="lyrics-file" type="file" accept=".lrc,text/plain" hidden>
+<dialog id="modal"><form id="modal-form"><div class="modal-head"><h2 id="modal-title"></h2><button type="button" class="icon" id="modal-close" aria-label="Close">×</button></div><div id="modal-body"></div><div class="modal-actions"><button type="button" class="soft" id="modal-cancel">Cancel</button><button class="primary" id="modal-submit" type="submit">Save</button></div></form></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
-<script type="module" src="app.js"></script>
-</body>
-</html>
+<script type="module" src="app.js?v=2"></script>
+</body></html>

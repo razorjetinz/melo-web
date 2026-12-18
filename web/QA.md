@@ -1,6 +1,7 @@
-# Preview validation
-- JavaScript syntax checks passed for core, app and worker.
-- Three Node tests passed (YouTube URL recognition, malicious/invalid link rejection, shuffle integrity).
-- HTML ID uniqueness, script ID references, local asset paths, manifest, and service-worker asset references passed.
-- A browser smoke test is provided but was not run successfully here: Chromium's executable is missing from the environment. No real YouTube stream, real-device audio decoding, visual screenshot, install or offline test was verified. Do not describe those as passed.
-- The original GitHub fork was verified as razorjetinz/melo-web before upload.
+# Melo Web 0.2.0 validation
+
+- Local JavaScript syntax validation and Node unit tests: run successfully.
+- Local browser automation setup: Chromium binary was not present in the execution environment. A replacement smoke suite is included; it must run in CI or an installed Chromium environment.
+- Real provider tests: not performed (no registered Google or Spotify client credentials, consent, or eligible test accounts).
+- Native Android features and provider limitations: documented in README.
+- Browser playback is either a local media file or visible official YouTube video embed, not the original native audio stream.
