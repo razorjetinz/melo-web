@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "web/**"
+      - "index.html"
       - ".github/workflows/melo-web-pages.yml"
 permissions:
   contents: read
@@ -21,17 +22,21 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Validate web edition
+      - name: Validate browser modules
         working-directory: web
         run: |
-          node --check app.js
-          node --check core.js
-          node --check sw.js
+          for file in *.js; do node --check "$file"; done
           npm test
+      - name: Prepare canonical and legacy entry paths
+        run: |
+          mkdir -p pages-dist/web
+          cp -a web/. pages-dist/
+          cp -a web/. pages-dist/web/
+          touch pages-dist/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: web
+          path: pages-dist
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

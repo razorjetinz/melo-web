@@ -8,3 +8,7 @@
 @media(max-width:839px){.app{grid-template-columns:1fr}.player{display:none}.player.full{display:block;padding:20px max(18px,calc((100vw - 490px)/2)) 40px}.mini:not([hidden]){display:flex}#page{padding-bottom:190px}.wordmark{width:116px}.topbar{min-height:68px;padding:10px 16px}.tile-art.add{aspect-ratio:1.2}.cover{max-height:45vh}}
 @media(max-width:480px){.dial-grid{gap:7px}.tile{padding:6px;border-radius:10px;gap:5px}.tile strong{font-size:11px}.tile small{font-size:10px}.connect-card{padding:14px;gap:9px;align-items:flex-start;flex-wrap:wrap}.connect-card .connection-icon{width:43px;height:43px}.connect-card .primary{width:100%}.account-button span:last-child:not(.avatar){display:none}.account-button{padding:4px}.quick{gap:7px;padding:7px}.quick .art{width:37px;height:37px}.quick strong{font-size:12px}.segment button{padding:9px 11px}.genre{min-height:100px;font-size:16px}.track{gap:5px}.track .track-main{gap:8px}.track .icon{min-width:33px}.quiet{flex-wrap:wrap}.quiet .soft{margin-left:0}.web-label{font-size:9px}.header-actions{gap:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+/* Empty dial slots are navigation, not oversized album placeholders. */
+.tile-art.add{aspect-ratio:auto;min-height:88px;max-height:110px;height:clamp(88px,10vw,110px)}
+.empty-dial{justify-content:center}.empty-dial strong{color:var(--text);font-weight:600}
+@media(max-width:480px){.tile-art.add{min-height:70px;height:70px}}

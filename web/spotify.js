@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later. Independent Spotify metadata browser. */
-import {$,esc,icon,art,action} from './ui.js';
+import {$,esc,icon,art,action} from './ui.js?v=2.0.1';
 const CLIENT_KEY='melo-spotify:client-id',STATE_KEY='melo-spotify:oauth';
 let token='',refresh='',expires=0,profile=null,mode='Playlists',items=[],next=null,busy=false,error='',client='',generation=0,detail=null;
 const redirect=location.origin+location.pathname;
